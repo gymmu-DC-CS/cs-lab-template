@@ -19,11 +19,25 @@ This lab is not graded, but you need a working setup for every lab after it.
 
 ### Windows
 
-1. Go to **python.org** → *Downloads* and download the latest version for
-   Windows.
-2. Start the installer. On the first screen, tick
-   **"Add python.exe to PATH"** at the bottom. This is important!
-3. Click *Install Now* and wait until it has finished.
+On Windows, Python is installed with the **Python install manager**.
+
+1. In VS Code, open a terminal (*Terminal → New Terminal*), type `python`,
+   and press Enter.
+2. The Microsoft Store opens and shows the **Python install manager**. Click
+   **Get** (or *Install*) and wait until it has finished.
+
+   > If the Store does not open, use the Store link your teacher posted in
+   > Teams, or open the **Microsoft Store** app yourself and search for
+   > **Python install manager**. Make sure the publisher is the
+   > *Python Software Foundation*.
+
+3. Click **Open** in the Store. A blue PowerShell window opens and asks you a
+   few questions. Answer each question with **`y`** and Enter. The two most
+   important ones:
+   - adding the Python folder to your **PATH**,
+   - installing the **latest Python version**.
+4. Wait until the installation has finished, then **close VS Code completely**
+   and open it again. Only then does VS Code know about the new Python.
 
 ### Mac
 
@@ -133,17 +147,17 @@ Now change the program: replace `"World"` with your own name and run it again.
 
 ---
 
-## ★ Part 4 — Install Pillow
+## ★ Part 4 — Install Pillow and check your setup
 
 Later this semester, you will edit images with a library called **Pillow**.
-Install it now, so you do not lose time later. In the terminal, type:
+Install it now, so you do not lose time later.
 
-| Windows | Mac |
-|---|---|
-| `python -m pip install pillow` | `python3 -m pip install pillow` |
-
-Then open `lab00/check_setup.py` and run it. It checks that everything works.
-If you see three green ✓ marks, your setup is complete.
+1. Open `lab00/check_setup.py` and run it with the **▶** button.
+2. If it says that Pillow is not installed, answer **`y`**. The program
+   installs Pillow for exactly the Python that VS Code uses. This can take a
+   minute.
+3. Run the file again. If you see three green ✓ marks, your setup is
+   complete.
 
 ---
 
@@ -235,9 +249,11 @@ with their code in decimal, hex, and binary, like this:
 
 | Problem | Solution |
 |---|---|
-| Windows: typing `python` opens the Microsoft Store | Python was installed without "Add to PATH". Run the installer again, choose *Modify*, and tick *Add Python to environment variables*. Or use `py` instead of `python`. |
+| Windows: `python` still opens the Microsoft Store after the installation | Close VS Code completely and open it again. If that does not help, try `py` instead of `python`: it does the same thing. |
+| Windows: the browser says the downloaded file "may harm your computer" | Do not download Python from a website. Install it from the Microsoft Store as described in Part 1. If the Store does not work on your computer, ask your teacher. |
+| Windows: the PowerShell window with the questions closed too early, or you answered `n` | Type `py install --configure` in a terminal. The questions appear again. |
 | Mac: `command not found: python` | Use `python3` instead of `python`. |
 | `error: externally-managed-environment` | You are using a different Python (for example from Homebrew). Install Python from python.org and use that one. |
 | *Sync Changes* shows an error about "divergent branches" | You skipped Part 2.5. Run the two `git config` commands, then sync again. |
 | VS Code does not show the ▶ button | The Python extension is not installed, or the file does not end in `.py`. |
-| `check_setup.py` says Pillow is missing, but you installed it | Pillow was installed for a different Python. In VS Code, click the Python version at the bottom right and choose the one from python.org. Then install Pillow again in the VS Code terminal. |
+| `check_setup.py` shows a red ✗ | Read the line under the ✗: it tells you what to do. The first line of the output shows which Python VS Code uses. If it is not the one you have just installed, click the Python version at the bottom right of VS Code and choose the right one. |
